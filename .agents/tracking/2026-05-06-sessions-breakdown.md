@@ -2,10 +2,10 @@
 
 > First-pass frames for sessions 1–10. Each session re-frames + fit-checks at
 > its start; cuts and re-frames are logged honestly in
-> [session-log.md](../session-log.md). This file is the *initial* plan, not the
+> [session-log.md](../../session-log.md). This file is the *initial* plan, not the
 > contract.
 >
-> Spec: [spec.md](../docs/spec.md) · Methodology: [METHODOLOGY.md](../docs/METHODOLOGY.md) · Experiment: [EXPERIMENT.md](../docs/EXPERIMENT.md)
+> Spec: [spec.md](../../docs/spec.md) · Methodology: [METHODOLOGY.md](../../docs/METHODOLOGY.md) · Experiment: [EXPERIMENT.md](../../docs/EXPERIMENT.md)
 
 ## Stack (decided session 1)
 

@@ -41,7 +41,7 @@ Single 500m-CPU pod on the inner-loop cluster, in-cluster load via `webv`:
    session-log timing error in session 10 (claimed 175 min, real ~42),
    the tags + commit timestamps were the source of truth that let me
    reconcile honestly.
-4. **`.copilot-tracking/` Research artifacts were unexpectedly useful**
+4. **`.agents/tracking/` Research artifacts were unexpectedly useful**
    even when I didn't re-read them. Writing the research file forced me
    to articulate the constraint surface before touching code.
 

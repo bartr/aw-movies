@@ -83,10 +83,10 @@
 
 ## Tracking
 
-- `.copilot-tracking/2026-05-07-grafana-research.md` — research.
-- `.copilot-tracking/2026-05-07-grafana-plan.md` — plan.
-- `.copilot-tracking/2026-05-07-grafana-changes.md` — this file.
-- `.copilot-tracking/2026-05-07-grafana-review.md` — review (post-verify).
+- `.agents/tracking/2026-05-07-grafana-research.md` — research.
+- `.agents/tracking/2026-05-07-grafana-plan.md` — plan.
+- `.agents/tracking/2026-05-07-grafana-changes.md` — this file.
+- `.agents/tracking/2026-05-07-grafana-review.md` — review (post-verify).
 - `session-log.md` — Session 7 frame appended; close ritual filled
   after user review.
 

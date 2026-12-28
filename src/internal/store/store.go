@@ -2,7 +2,7 @@
 // exposes read-only, indexed accessors plus a substring search over `q`.
 //
 // Schemas are inferred from src/data/{movies,actors,ratings}.json — see
-// .copilot-tracking/2026-05-07-data-layer-research.md. Spec references in
+// .agents/tracking/2026-05-07-data-layer-research.md. Spec references in
 // docs/spec.md §5–6.
 //
 // The store is fully populated by Load and is safe for concurrent reads.

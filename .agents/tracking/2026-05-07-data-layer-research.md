@@ -2,8 +2,8 @@
 
 ## Inputs
 
-- Spec: [spec.md §5, §6](../docs/spec.md)
-- Data files (live in [src/data/](../src/data)):
+- Spec: [spec.md §5, §6](../../docs/spec.md)
+- Data files (live in [src/data/](../../src/data)):
   - `movies.json`  — 100 records
   - `actors.json`  — 553 records
   - `ratings.json` — 100 records (1:1 with movies)

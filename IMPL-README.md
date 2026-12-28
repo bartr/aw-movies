@@ -31,7 +31,7 @@ deploy/webv/base/          load-generator Deployment + NetworkPolicy (movies ns)
 deploy/prometheus/         monitoring ns: SA + RBAC + Prometheus CR + Service + Ingress
 deploy/prometheus-operator pinned upstream operator bundle (Kustomize remote resource)
 deploy/traefik/            k3s Traefik HelmChartConfig (entrypoint ports)
-.copilot-tracking/         RPI artifacts (research/plan/changes/review)
+.agents/tracking/         RPI artifacts (research/plan/changes/review)
 Makefile                   inner-loop wrapper (run from repo root)
 ```
 

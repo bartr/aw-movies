@@ -20,10 +20,10 @@ Copy the **Session Template** block below for each new session. Fill in the fram
 **Start time:** HH:MM
 
 **RPI cycle**
-- Research: `.copilot-tracking/YYYY-MM-DD-<topic>-research.md`
-- Plan: `.copilot-tracking/YYYY-MM-DD-<topic>-plan.md`
-- Changes: `.copilot-tracking/YYYY-MM-DD-<topic>-changes.md`
-- Review: `.copilot-tracking/YYYY-MM-DD-<topic>-review.md`
+- Research: `.agents/tracking/YYYY-MM-DD-<topic>-research.md`
+- Plan: `.agents/tracking/YYYY-MM-DD-<topic>-plan.md`
+- Changes: `.agents/tracking/YYYY-MM-DD-<topic>-changes.md`
+- Review: `.agents/tracking/YYYY-MM-DD-<topic>-review.md`
 
 **Fit check** (after Plan, before Implement — 2 minutes)
 - Will this plan fit in 90–120 min? (yes/no)
@@ -66,10 +66,10 @@ What I built · what I decided · what matters for next time.
 **Start time:** 18:05
 
 **RPI cycle**
-- Research: `.copilot-tracking/2026-05-06-stack-research.md`
-- Plan: `.copilot-tracking/2026-05-06-skeleton-plan.md`
-- Changes: `.copilot-tracking/2026-05-06-skeleton-changes.md`
-- Review: `.copilot-tracking/2026-05-06-skeleton-review.md`
+- Research: `.agents/tracking/2026-05-06-stack-research.md`
+- Plan: `.agents/tracking/2026-05-06-skeleton-plan.md`
+- Changes: `.agents/tracking/2026-05-06-skeleton-changes.md`
+- Review: `.agents/tracking/2026-05-06-skeleton-review.md`
 
 **Fit check**
 - Will this plan fit in 90–120 min? yes
@@ -118,10 +118,10 @@ Picked Go 1.26 + chi v5 + `log/slog` + `flag`/env. Shipped a walking skeleton: `
 **Start time:** 02:04 UTC
 
 **RPI cycle**
-- Research: `.copilot-tracking/2026-05-07-data-layer-research.md`
-- Plan: `.copilot-tracking/2026-05-07-data-layer-plan.md`
-- Changes: `.copilot-tracking/2026-05-07-data-layer-changes.md`
-- Review: `.copilot-tracking/2026-05-07-data-layer-review.md`
+- Research: `.agents/tracking/2026-05-07-data-layer-research.md`
+- Plan: `.agents/tracking/2026-05-07-data-layer-plan.md`
+- Changes: `.agents/tracking/2026-05-07-data-layer-changes.md`
+- Review: `.agents/tracking/2026-05-07-data-layer-review.md`
 
 **Fit check**
 - Will this plan fit in 90–120 min? yes
@@ -169,10 +169,10 @@ Built `internal/store` with all six required indexes (id, genre, year, rating bu
 **Start time:** 02:20 UTC
 
 **RPI cycle**
-- Research: `.copilot-tracking/2026-05-07-read-api-research.md`
-- Plan: `.copilot-tracking/2026-05-07-read-api-plan.md`
-- Changes: `.copilot-tracking/2026-05-07-read-api-changes.md`
-- Review: `.copilot-tracking/2026-05-07-read-api-review.md`
+- Research: `.agents/tracking/2026-05-07-read-api-research.md`
+- Plan: `.agents/tracking/2026-05-07-read-api-plan.md`
+- Changes: `.agents/tracking/2026-05-07-read-api-changes.md`
+- Review: `.agents/tracking/2026-05-07-read-api-review.md`
 
 **Fit check**
 - Will this plan fit in 90–120 min? yes — bundled sessions 3+4 because each alone was a 15-min frame.
@@ -213,7 +213,7 @@ exists in git (commit `e42f6ac` — "Session 5 (0.5.0): OpenAPI 3 + Swagger
 UI + JSON request log + robots.txt", 21:39:18 -0500 = 02:39 UTC) but no
 session-log entry was filled in. Session 4 was bundled into session 3.
 The frame, RPI artifacts, and close ritual for session 5 were captured
-in the `.copilot-tracking/` files and the commit message at the time;
+in the `.agents/tracking/` files and the commit message at the time;
 this stub exists only so the session sequence is not silently broken
 and the experiment evidence is honest about the gap.
 
@@ -229,10 +229,10 @@ and the experiment evidence is honest about the gap.
 **Start time:** 02:43 UTC
 
 **RPI cycle**
-- Research: `.copilot-tracking/2026-05-07-metrics-research.md`
-- Plan: `.copilot-tracking/2026-05-07-metrics-plan.md`
-- Changes: `.copilot-tracking/2026-05-07-metrics-changes.md`
-- Review: `.copilot-tracking/2026-05-07-metrics-review.md`
+- Research: `.agents/tracking/2026-05-07-metrics-research.md`
+- Plan: `.agents/tracking/2026-05-07-metrics-plan.md`
+- Changes: `.agents/tracking/2026-05-07-metrics-changes.md`
+- Review: `.agents/tracking/2026-05-07-metrics-review.md`
 
 **Fit check**
 - Will this plan fit in 90–120 min? yes.
@@ -282,10 +282,10 @@ Shipped Prometheus metrics end-to-end. `internal/httpapi/metrics.go` builds a pe
 **Start time:** 03:27 UTC
 
 **RPI cycle**
-- Research: `.copilot-tracking/2026-05-07-grafana-research.md`
-- Plan: `.copilot-tracking/2026-05-07-grafana-plan.md`
-- Changes: `.copilot-tracking/2026-05-07-grafana-changes.md`
-- Review: `.copilot-tracking/2026-05-07-grafana-review.md`
+- Research: `.agents/tracking/2026-05-07-grafana-research.md`
+- Plan: `.agents/tracking/2026-05-07-grafana-plan.md`
+- Changes: `.agents/tracking/2026-05-07-grafana-changes.md`
+- Review: `.agents/tracking/2026-05-07-grafana-review.md`
 
 **Fit check**
 - Will this plan fit in 90–120 min? yes.

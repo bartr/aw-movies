@@ -39,7 +39,7 @@ You track these by simply **using the repo as designed.** No extra reporting too
 | **Session duration** | timestamps in [`session-log.md`](../session-log.md) (frame time → close time) | Did sessions stay in the 90–120 minute bound? |
 | **Fit-check decisions** | recorded in each session block of [`session-log.md`](../session-log.md) | Were plans realistic? Where did frames over-promise? |
 | **Drift incidents** | "drift moments" field per session in [`session-log.md`](../session-log.md) | Was scope held? |
-| **RPI artifacts** | `.copilot-tracking/` | Evidence that Research happened before Plan; Plan before Implement. |
+| **RPI artifacts** | `.agents/tracking/` | Evidence that Research happened before Plan; Plan before Implement. |
 | **Stack chosen** | first session's research artifact | For cross-run comparison. |
 | **Time-to-1.0.0** | git: tag date of `1.0.0` minus first commit | The summary metric. |
 | **§14 checklist** | checked in your final session log paragraph | Does the bar actually pass? |

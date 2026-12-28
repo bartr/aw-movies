@@ -3,7 +3,7 @@
 **Date:** 2026-05-06
 **Phase constraint:** Plan only. Numbered, checkbox-able tasks with file targets and exit criteria. No code.
 
-Inputs: [research](2026-05-06-stack-research.md), [spec.md](../docs/spec.md), [README.md](../README.md).
+Inputs: [research](2026-05-06-stack-research.md), [spec.md](../../docs/spec.md), [README.md](../../EXPERIMENT-README.md).
 
 ## Tasks
 
@@ -53,8 +53,8 @@ go.sum
 deploy/k8s/base/{namespace,deployment,service,kustomization}.yaml
 deploy/k8s/overlays/dev/kustomization.yaml
 AGENTS.md
-.copilot-tracking/2026-05-06-skeleton-changes.md
-.copilot-tracking/2026-05-06-skeleton-review.md
+.agents/tracking/2026-05-06-skeleton-changes.md
+.agents/tracking/2026-05-06-skeleton-review.md
 ```
 
 ## Parking lot (defer)

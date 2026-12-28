@@ -49,7 +49,7 @@
 - `src/Dockerfile`: default `ARG VERSION=0.6.0`.
 - `IMPL-README.md`: "what's done" table + headline updated.
 - `session-log.md`: Session 6 frame + close ritual.
-- `.copilot-tracking/2026-05-07-metrics-{research,plan,changes,review}.md`:
+- `.agents/tracking/2026-05-07-metrics-{research,plan,changes,review}.md`:
   RPI artifacts.
 
 ## Verification (in-cluster)

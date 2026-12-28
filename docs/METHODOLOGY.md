@@ -38,14 +38,14 @@ For depth: [sessions-not-stories.md](https://github.com/context-first/core/blob/
 
 The core insight: **AI assistants cannot tell investigating from implementing.** Asked for code, they write code — including code for APIs that do not exist. RPI fixes this by running each phase under a constraint that *prevents* the next one. When the AI knows it cannot implement, it stops optimizing for plausible code and starts optimizing for verified truth.
 
-Four phases. Each ends with a written artifact in `.copilot-tracking/`. **Start a new chat between every phase** (or `/clear` if your tool supports it). Findings live in the files, not in chat history.
+Four phases. Each ends with a written artifact in `.agents/tracking/`. **Start a new chat between every phase** (or `/clear` if your tool supports it). Findings live in the files, not in chat history.
 
 | Phase | Constraint | Output file |
 |---|---|---|
-| **Research** | Cannot plan or write code. Must investigate, cite findings, recommend one approach. | `.copilot-tracking/YYYY-MM-DD-<topic>-research.md` |
-| **Plan** | Cannot research or write code. Must turn research into an ordered, checkbox-able task list. | `.copilot-tracking/YYYY-MM-DD-<topic>-plan.md` |
-| **Implement** | Cannot replan. Executes the plan task by task. | Working code + `.copilot-tracking/YYYY-MM-DD-<topic>-changes.md` |
-| **Review** | Cannot modify code. Validates implementation against research and plan. | `.copilot-tracking/YYYY-MM-DD-<topic>-review.md` |
+| **Research** | Cannot plan or write code. Must investigate, cite findings, recommend one approach. | `.agents/tracking/YYYY-MM-DD-<topic>-research.md` |
+| **Plan** | Cannot research or write code. Must turn research into an ordered, checkbox-able task list. | `.agents/tracking/YYYY-MM-DD-<topic>-plan.md` |
+| **Implement** | Cannot replan. Executes the plan task by task. | Working code + `.agents/tracking/YYYY-MM-DD-<topic>-changes.md` |
+| **Review** | Cannot modify code. Validates implementation against research and plan. | `.agents/tracking/YYYY-MM-DD-<topic>-review.md` |
 
 **You do not need any specific extension or tool.** The HVE Core VS Code extension provides `/task-research`, `/task-plan`, etc. as sugar — but the workflow is a *convention*, not a tool. A short prompt at the start of each phase substitutes for the agent: *"Research only. Do not plan or implement. Output a file at the path below."*
 
@@ -84,11 +84,11 @@ Concrete shape from a real planning session. Your stack/timing will differ; the 
 - Out of scope: `/healthz`, `/metrics`, container, k8s manifests.
 - Failure condition: schema invented rather than inferred from data files; any validation rule missing a negative test.
 
-**Research** → `.copilot-tracking/2026-05-06-stack-research.md`
+**Research** → `.agents/tracking/2026-05-06-stack-research.md`
 
 A short doc comparing candidate stacks (Go/Rust/Python/TS) for a small read-only API. Each option scored on image size, cold start, Prometheus client maturity, OpenAPI story. One recommendation. Explicit "what we are NOT taking" list.
 
-**Plan** → `.copilot-tracking/2026-05-06-service-mvp-plan.md`
+**Plan** → `.agents/tracking/2026-05-06-service-mvp-plan.md`
 
 Numbered task list: skeleton → inferred types → store → router → handlers → tests → smoke. Each task has a checkbox, file targets, and exit criteria. Parking lot for decisions deferred to Implement.
 
@@ -113,14 +113,14 @@ Coverage report green. One follow-up logged. Closes cleanly.
 For each session:
 
 1. **Frame** — fill in the next blank session block in [`session-log.md`](../session-log.md). Two minutes.
-2. **Research** — new chat. Prompt: *"Research only — investigate X, cite findings with file paths and line numbers, recommend one approach. Do not plan or implement. Save your output to `.copilot-tracking/<today>-<topic>-research.md`."*
+2. **Research** — new chat. Prompt: *"Research only — investigate X, cite findings with file paths and line numbers, recommend one approach. Do not plan or implement. Save your output to `.agents/tracking/<today>-<topic>-research.md`."*
 3. **New chat** (or `/clear`). Open the research file in your editor.
 4. **Plan** — *"Plan only — read the research file, produce an ordered checkbox task list with file/line refs and exit criteria. Do not implement."*
 5. **Fit check** — two minutes. Decision into the session log.
 6. **New chat.** Open the plan file.
-7. **Implement** — *"Implement only — execute the plan task by task. Verify after each. Record changes in `.copilot-tracking/<today>-<topic>-changes.md`."*
+7. **Implement** — *"Implement only — execute the plan task by task. Verify after each. Record changes in `.agents/tracking/<today>-<topic>-changes.md`."*
 8. **New chat.** Open plan + changes log.
-9. **Review** — *"Review only — validate the implementation against the research and plan. Run lint/build/test. Identify follow-ups. Save to `.copilot-tracking/<today>-<topic>-review.md`."*
+9. **Review** — *"Review only — validate the implementation against the research and plan. Run lint/build/test. Identify follow-ups. Save to `.agents/tracking/<today>-<topic>-review.md`."*
 10. **Close ritual** — green tests, FF-merge, tag, repo memory, paragraph + next-session starter in [`session-log.md`](../session-log.md).
 
 ## When to Skip
