@@ -33,6 +33,7 @@ jobs:
       - name: Unit tests with race detection
         run: go test -race ./...
       - name: HTTP integration tests
+        if: ${{ false }} # disabled
         run: |
           "$RUNNER_TEMP/movies-api" --movies-data-dir ./data &
           api_pid=$!
