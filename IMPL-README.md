@@ -70,6 +70,17 @@ To bump the version, override `VERSION`:
 make image import deploy verify VERSION=0.1.1
 ```
 
+### Check readiness
+
+When running the API locally on its default port 8080, check readiness with:
+
+```bash
+curl -i http://127.0.0.1:8080/readyz
+```
+
+After the catalog has loaded, the expected response is HTTP status `200` with
+the body `pass`. Until then, `/readyz` returns `503` with the body `not ready`.
+
 ### Web Validate (`webv`) — session 8
 
 `webv` is a small Web Validate-compatible runner ([cmd/webv](src/cmd/webv)).
