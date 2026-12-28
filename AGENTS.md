@@ -7,7 +7,7 @@
 
 - This repo is the **Movies** experiment harness ([README.md](README.md)).
 - Spec: [spec.md](docs/spec.md). Methodology: [METHODOLOGY.md](docs/METHODOLOGY.md). Experiment: [EXPERIMENT.md](docs/EXPERIMENT.md). Log: [session-log.md](session-log.md).
-- We follow **sessions + RPI**. Every session = one RPI cycle = artifacts in `.copilot-tracking/` + a tagged dot-release.
+- We follow **sessions + RPI**. Every session = one RPI cycle = artifacts in `.agents/tracking/` + a tagged dot-release. Historical artifacts remain in `.copilot-tracking/`.
 
 ## Stack (decided session 1)
 
