@@ -10,8 +10,9 @@ not just installation time.
 
 ## 1. Create an issue
 
-Open an issue directly or use a [feature brief](features/) as the starting
-point. Run the corresponding command from the repository root:
+For the first smoke test, use the [documentation request](../README.md#4-verify-the-handoff-once-workflows-are-installed).
+It exercises intake through merge without changing the API. For a feature
+run, choose one [brief](features/) and run its command from the repository root:
 
 ```sh
 gh issue create --title "Movie discovery filters" --body-file docs/features/movie-discovery.md
@@ -55,11 +56,14 @@ the test results and `Closes #<issue-number>`. It never pushes to `main`.
 
 ## 4. Review and merge
 
-A human reviews the PR. Requested changes or failed checks block merging.
-GitHub auto-merges only after a human approves the latest changes and the
-[build-and-test check](../.github/workflows/ci.yml) passes. Merging into
-`main` closes the linked issue as completed. Closing an unmerged PR leaves
-the issue open.
+A human reviews the latest changes, resolves any outstanding feedback, and
+verifies that [build-and-test](../.github/workflows/ci.yml) passes before
+approving and manually merging the PR. Use a merge commit to preserve the
+branch's original commits and IDs. Merging into `main` closes the linked
+issue as completed. Closing an unmerged PR leaves the issue open.
+
+For the initial setup, review and CI are a human checklist, not enforced
+branch rules. Defer branch protection and keep auto-merge off.
 
 ## Alternative to evaluate: Assign to agent
 
@@ -76,8 +80,7 @@ and [GH-AW assignment requirements](https://github.github.com/gh-aw/reference/co
 
 ## Required setup
 
-Create `needs-review` and `implement`, enable auto-merge, and protect `main`
-with required CI, human approval, and dismissal of stale approvals. The
-factory must open PRs under an identity distinct from the human reviewer
-and must not be able to approve its own changes or bypass these rules.
+Create `needs-review` and `implement`, configure Actions to open PRs, and
+enable merge commits only. The factory opens PRs under an identity distinct
+from the human reviewer and must not approve or merge its own changes.
 See the [setup checklist](../README.md#prepare-the-factory) before activation.
