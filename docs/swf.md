@@ -49,7 +49,31 @@ the issue open.
 
 ## Required setup
 
-Create `needs-review` and `implement`, enable auto-merge, and protect `main`
-with required CI, human approval, and dismissal of stale approvals. The
-factory must open PRs under an identity distinct from the human reviewer
-and must not be able to approve its own changes or bypass these rules.
+For each repository created from this template:
+
+1. Configure `COPILOT_GITHUB_TOKEN` with `gh aw secrets set COPILOT_GITHUB_TOKEN`.
+   Use a fine-grained token with Copilot Requests permission. Never commit it.
+2. Create `needs-review` and `implement`. Allow Actions to create pull
+   requests, enable squash merging and auto-merge, and protect `main` for
+   everyone (including administrators). Require `build-and-test` from GitHub
+   Actions, one approving review, and dismissal of stale approvals.
+3. The worker opens PRs as `github-actions[bot]`. If GitHub displays
+   **Approve workflows to run**, inspect the changes and authorize CI.
+   This is separate from reviewing and approving the PR.
+
+## Operating the factory
+
+The [intake workflow](../.github/workflows/swf-intake.md) records completion
+on its bot comment only after applying the review decision. If intake fails,
+fix the cause and rerun the failed workflow before adding `implement`.
+The [worker](../.github/workflows/swf-worker.md) checks the labeler's admin
+or maintain role, review state, and existing factory PRs. Its changes are
+limited to `src/`, `docs/`, and the two project READMEs. If a worker fails,
+check its Actions log, resolve the blocker, and remove and reapply `implement`.
+
+Edit the Markdown workflows, not their generated `.lock.yml` files. Rebuild
+both with GH-AW v1.4.8 and commit the updated locks alongside the sources:
+
+```sh
+gh aw compile --action-mode action --action-tag 77d9990c6365a3aec005be071518ac236abafce5
+```
