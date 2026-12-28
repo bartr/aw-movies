@@ -54,24 +54,18 @@ used these two Actions secrets on a personal repository:
 gh extension install github/gh-aw  # if not already installed
 ```
 
-In Bash or Zsh, set the local environment variables using hidden prompts
-so the tokens stay out of shell history:
+In Bash or Zsh, set the local environment variables:
 
 ```bash
-printf 'Copilot token: '
-read -rs COPILOT_GITHUB_TOKEN
-printf '\nCI trigger token: '
-read -rs GH_AW_CI_TRIGGER_TOKEN
-printf '\n'
-export COPILOT_GITHUB_TOKEN GH_AW_CI_TRIGGER_TOKEN
+export COPILOT_GITHUB_TOKEN=
+export GH_AW_CI_TRIGGER_TOKEN=
 ```
 
-In the same terminal, set the repository secrets and clear the local variables:
+In the same terminal, set the repository secrets
 
 ```sh
 gh aw secrets set COPILOT_GITHUB_TOKEN --value-from-env COPILOT_GITHUB_TOKEN
 gh aw secrets set GH_AW_CI_TRIGGER_TOKEN --value-from-env GH_AW_CI_TRIGGER_TOKEN
-unset COPILOT_GITHUB_TOKEN GH_AW_CI_TRIGGER_TOKEN
 gh secret list
 ```
 
