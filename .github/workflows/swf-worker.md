@@ -6,6 +6,7 @@ on:
 if: github.event.label.name == 'implement' && !contains(github.event.issue.labels.*.name, 'needs-review')
 
 permissions:
+  actions: read
   contents: read
   issues: read
   pull-requests: read
