@@ -35,6 +35,14 @@ deploy/traefik/            k3s Traefik HelmChartConfig (entrypoint ports)
 Makefile                   inner-loop wrapper (run from repo root)
 ```
 
+## Continuous integration
+
+[Build and test](.github/workflows/ci.yml) runs on pushes to `main` and pull
+requests targeting `main`. It builds the Go module, runs `go vet` and the
+race-enabled tests, then starts the API with the bundled data and runs
+[the HTTP suite](src/webv/test.yaml). No Kubernetes cluster is required.
+The HTTP check requires a nonempty `webv` summary with zero failures.
+
 ## Inner loop (§12)
 
 Five-step cycle wrapping the targets in [Makefile](Makefile). Each step is independently runnable.
