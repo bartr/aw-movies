@@ -10,30 +10,28 @@ Creating an issue or applying a label does not run an agent yet. The goal
 for the completed template is a first reviewed, tested, merged feature in
 under an hour.
 
-## Start with CI
+## Create New Repo
 
-1. Install [GitHub CLI](https://cli.github.com/) and authenticate with
-   `gh auth login`. Replace `OWNER` with your GitHub user or organization
-   and `REPO` with a new repository name. Run from the parent directory
-   where you want the clone:
+Install [GitHub CLI](https://cli.github.com/) and authenticate with `gh auth login`.
 
-   ```sh
-   gh repo create OWNER/REPO --template bartr/aw-movies --private --clone
-   cd REPO
-   ```
+Install AW extension if necessary
 
-2. Verify **Build and test** under **Actions** after a push to `main`
-   that changes Go source or `src/go.mod` or `src/go.sum`.
-   The same path filter applies to PRs targeting `main`; documentation-only
-   changes skip CI. Build, vet, and race-enabled unit tests run; the
-   [HTTP integration suite](src/webv/test.yaml) is temporarily disabled.
-   No cluster is needed.
+```sh
+gh extension install github/gh-aw  # if not already installed
+```
+
+## Create a Repo
+
+Replace `OWNER` with your GitHub user or organization and `REPO` with a new repository name. Run from the parent directory where you want the clone:
+
+```sh
+gh repo create OWNER/REPO --template bartr/aw-movies --private --clone
+cd REPO
+```
 
 ## Prepare the factory
 
-These settings are not copied from the template. You need repository
-admin access and a Copilot account with
-agent access. For CI alone, skip this section.
+These settings are not copied from the template. You need repository admin access and a Copilot account with agent access.
 
 ### 1. Create the labels
 
@@ -52,10 +50,6 @@ used these two Actions secrets on a personal repository:
 | --- | --- |
 | `COPILOT_GITHUB_TOKEN` | Fine-grained token with **Copilot Requests** permission for model access. |
 | `GH_AW_CI_TRIGGER_TOKEN` | Separate fine-grained token with **Contents: Read and write** on this repository only, for triggering CI on bot PRs. |
-
-```sh
-gh extension install github/gh-aw  # if not already installed
-```
 
 In Bash or Zsh, set the local environment variables:
 
@@ -82,6 +76,7 @@ gh api --method PUT 'repos/{owner}/{repo}/actions/permissions/workflow' \
   -f default_workflow_permissions=read \
   -F can_approve_pull_request_reviews=true
 
+# This is optional
 gh api --method PATCH 'repos/{owner}/{repo}' \
   -F allow_merge_commit=true \
   -F allow_squash_merge=false \
@@ -104,8 +99,7 @@ opening an issue. Start with a small documentation request that leaves
 room for intake to ask clarifying questions:
 
 ```sh
-gh issue create --title "Readiness check" \
-  --body "Document how a developer can tell when the local Movies API is ready."
+gh issue create --title "Readiness check" --body "Document how a developer can tell when the local Movies API is ready."
 ```
 
 Answer intake questions by editing the issue body. For example:
@@ -122,11 +116,5 @@ approving the PR. Once `build-and-test` passes and you're satisfied with
 the changes, approve the PR, select **Create a merge commit**, and confirm
 the linked issue closes.
 
-Once the handoff works, try a [feature brief](docs/features/).
-
-## Project references
-
-- [API specification](docs/spec.md) and [implementation guide](IMPL-README.md)
-- [Project skills](.agents/skills/) and [tracking artifacts](.agents/tracking/)
 - [Original Movies experiment](EXPERIMENT-README.md) and [retrospective](RETRO.md)
 - [MIT license](LICENSE)
