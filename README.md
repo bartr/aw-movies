@@ -102,7 +102,7 @@ merge manually.
 
 ### 4. Verify the handoff once workflows are installed
 
-Check that **SWF intake** and **SWF worker** appear under **Actions** before
+Check that **New Issue** and **SWF worker** appear under **Actions** before
 opening an issue. Start with a small documentation request that leaves
 room for intake to ask clarifying questions:
 

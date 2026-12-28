@@ -24,7 +24,7 @@ safe-outputs:
     allowed: [needs-review]
 ---
 
-# SWF intake
+# New Issue
 
 Review the triggering issue for implementation readiness. Read the issue body
 as the source of truth, not comments or earlier issue bodies.
