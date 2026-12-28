@@ -3,8 +3,16 @@ name: Build and test
 on:
   push:
     branches: [main]
+    paths:
+      - 'src/**/*.go'
+      - 'src/go.mod'
+      - 'src/go.sum'
   pull_request:
     branches: [main]
+    paths:
+      - 'src/**/*.go'
+      - 'src/go.mod'
+      - 'src/go.sum'
 
 permissions:
   contents: read

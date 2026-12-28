@@ -22,9 +22,12 @@ under an hour.
    cd REPO
    ```
 
-2. Verify **Build and test** under **Actions** after a push to `main`.
-   It also runs on PRs targeting `main` and includes the
-   [HTTP integration suite](src/webv/test.yaml). No cluster is needed.
+2. Verify **Build and test** under **Actions** after a push to `main`
+   that changes Go source or `src/go.mod` or `src/go.sum`.
+   The same path filter applies to PRs targeting `main`; documentation-only
+   changes skip CI. Build, vet, and race-enabled unit tests run; the
+   [HTTP integration suite](src/webv/test.yaml) is temporarily disabled.
+   No cluster is needed.
 
 ## Prepare the factory
 
