@@ -43,6 +43,25 @@ race-enabled tests, then starts the API with the bundled data and runs
 [the HTTP suite](src/webv/test.yaml). No Kubernetes cluster is required.
 The HTTP check requires a nonempty `webv` summary with zero failures.
 
+## Check readiness
+
+To run the API locally on its default port 8080, start it from `src/` with
+the bundled data (the default data directory, `/data`, is usually absent on a
+dev machine, and `/readyz` would then stay 503):
+
+```bash
+go run ./cmd/movies-api --movies-data-dir ./data
+```
+
+In another terminal:
+
+```bash
+curl -i http://127.0.0.1:8080/readyz
+```
+
+After the catalog loads, the expected status is `200` and the body is `pass`.
+Until then, `/readyz` returns `503` with the body `not ready`.
+
 ## Inner loop (§12)
 
 Five-step cycle wrapping the targets in [Makefile](Makefile). Each step is independently runnable.
